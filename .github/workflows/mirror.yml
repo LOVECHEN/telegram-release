@@ -1,0 +1,323 @@
+name: mirror
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'   # 每 6 小时检查各官方源
+  workflow_dispatch:
+    inputs:
+      max_per_run:
+        description: 'mac 轨本次最多新建多少个 Release（其余留给后续定时补齐）'
+        default: '8'
+
+permissions:
+  contents: write
+  actions: write   # cleanup-runs 删除历史 run 需要
+
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    if: github.repository == 'LOVECHEN/telegram-release'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          fetch-depth: 0   # Encode 步骤需要本地 tags 以 git commit-tree/tag -f 编码 created_at
+
+      # ───────────────────────── mac: Telegram for macOS (Swift, osx.telegram.org appcast)
+      - name: Mirror · macOS (Telegram-Swift)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAX_PER_RUN: ${{ github.event.inputs.max_per_run || '8' }}
+          FEED: https://osx.telegram.org/updates/versions.xml
+          BASE: https://osx.telegram.org/updates
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 "$FEED" -o feed.xml
+          python3 - <<'PY' > mac.tsv
+          import re
+          xml = open('feed.xml', encoding='utf-8', errors='replace').read()
+          for enc in re.findall(r'<enclosure\b[^>]*/>', xml):
+              g = lambda k: (re.search(k + r'="([^"]*)"', enc) or [None, ''])[1]
+              ver, build, url, dmg = g('sparkle:shortVersionString'), g('sparkle:version'), g('url'), g('dmgName')
+              if ver and build and url:
+                  print(f"{ver}\t{build}\t{url}\t{dmg}")
+          PY
+          test -s mac.tsv || { echo "mac feed 空，异常"; exit 1; }
+          newest="mac-$(head -n1 mac.tsv | awk -F'\t' '{print $1"."$2}')"
+          # 第一遍：按 feed 新→旧挑出本轮要新建的未镜像 build（前 MAX 个，保证最新优先）
+          : > mac.todo; picked=0
+          while IFS=$'\t' read -r ver build url dmg; do
+            tag="mac-${ver}.${build}"
+            gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 && { echo "skip $tag"; continue; }
+            [ "$picked" -ge "$MAX_PER_RUN" ] && { echo "mac 达 max_per_run"; break; }
+            printf '%s\t%s\t%s\t%s\n' "$ver" "$build" "$url" "$dmg" >> mac.todo; picked=$((picked+1))
+          done < mac.tsv
+          # 第二遍：按版本升序（老→新）创建，令 publish 时间与版本同序
+          made=0
+          while IFS=$'\t' read -r ver build url dmg; do
+            tag="mac-${ver}.${build}"
+            echo "::group::$tag"
+            appzip="Telegram-${ver}.${build}.app.zip"; files=()
+            curl -fL --retry 3 "$url" -o "$appzip" && files+=("$appzip")
+            [ -n "$dmg" ] && curl -fL --retry 3 "$BASE/$dmg" -o "$dmg" && files+=("$dmg")
+            [ "${#files[@]}" -gt 0 ] || { echo "无文件, skip"; echo "::endgroup::"; continue; }
+            sha256sum "${files[@]}" > SHA256SUMS.txt; files+=("SHA256SUMS.txt")
+            notes="$(printf '## Telegram for macOS（Swift 版）\n\n| | |\n|---|---|\n| **客户端** | Telegram for macOS（`ru.keepcoder.Telegram`，Swift） |\n| **版本** | %s（build %s） |\n| **平台** | macOS |\n| **官方源** | `%s`（Sparkle appcast） |\n| **文件** | `Telegram-%s.%s.dmg`、`Telegram-%s.%s.app.zip` |\n\n官方原版，未经任何修改，逐字节镜像自官方 `osx.telegram.org`。\n\n**SHA-256**\n```\n%s\n```\n' "$ver" "$build" "$FEED" "$ver" "$build" "$ver" "$build" "$(cat SHA256SUMS.txt)")"
+            latest=--latest=false; [ "$tag" = "$newest" ] && latest=--latest=true
+            gh release create "$tag" -R "$GITHUB_REPOSITORY" --title "macOS · Telegram $ver ($build)" --notes "$notes" $latest "${files[@]}"
+            rm -f "${files[@]}"; made=$((made+1)); echo "::endgroup::"
+          done < <(tac mac.todo)
+          echo "mac: 新建 $made（按版本升序发布）"
+
+      # ───────────────────────── mac-beta: Telegram for macOS Beta (mac-updates.telegram.org/beta appcast)
+      - name: Mirror · macOS Beta (Telegram-Swift beta)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAX_PER_RUN: ${{ github.event.inputs.max_per_run || '8' }}
+          FEED: https://mac-updates.telegram.org/beta/versions.xml
+          BASE: https://mac-updates.telegram.org/beta
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -A 'Mozilla/5.0' "$FEED" -o beta.xml
+          python3 - <<'PY' > beta.tsv
+          import re
+          xml = open('beta.xml', encoding='utf-8', errors='replace').read()
+          for enc in re.findall(r'<enclosure\b[^>]*/>', xml):
+              g = lambda k: (re.search(k + r'="([^"]*)"', enc) or [None, ''])[1]
+              ver, build, url, dmg = g('sparkle:shortVersionString'), g('sparkle:version'), g('url'), g('dmgName')
+              if ver and build and url:
+                  print(f"{ver}\t{build}\t{url}\t{dmg}")
+          PY
+          test -s beta.tsv || { echo "beta feed 空，异常"; exit 1; }
+          # 第一遍：按 feed 新→旧挑出本轮要新建的未镜像 build（前 MAX 个）
+          : > beta.todo; picked=0
+          while IFS=$'\t' read -r ver build url dmg; do
+            tag="mac-beta-${ver}.${build}"
+            gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 && { echo "skip $tag"; continue; }
+            [ "$picked" -ge "$MAX_PER_RUN" ] && { echo "beta 达 max_per_run"; break; }
+            printf '%s\t%s\t%s\t%s\n' "$ver" "$build" "$url" "$dmg" >> beta.todo; picked=$((picked+1))
+          done < beta.tsv
+          # 第二遍：按版本升序（老→新）创建，令 publish 时间与版本同序
+          made=0
+          while IFS=$'\t' read -r ver build url dmg; do
+            tag="mac-beta-${ver}.${build}"
+            echo "::group::$tag"
+            appzip="Telegram-${ver}.${build}.app.zip"; files=()
+            curl -fL --retry 3 -A 'Mozilla/5.0' "$url" -o "$appzip" && files+=("$appzip")
+            [ -n "$dmg" ] && curl -fL --retry 3 -A 'Mozilla/5.0' "$BASE/$dmg" -o "$dmg" && files+=("$dmg")
+            [ "${#files[@]}" -gt 0 ] || { echo "无文件, skip"; echo "::endgroup::"; continue; }
+            sha256sum "${files[@]}" > SHA256SUMS.txt; files+=("SHA256SUMS.txt")
+            notes="$(printf '## Telegram for macOS Beta（Swift 版 · 测试通道）\n\n| | |\n|---|---|\n| **客户端** | Telegram for macOS Beta（`ru.keepcoder.Telegram`，Swift） |\n| **版本** | %s（build %s，beta） |\n| **平台** | macOS |\n| **官方源** | `%s`（Sparkle appcast · beta 通道） |\n| **文件** | `Telegram-%s.%s.dmg`、`Telegram-%s.%s.app.zip` |\n\n官方 **beta** 原版，未经任何修改，逐字节镜像自官方 `mac-updates.telegram.org/beta`。测试版，可能含未修复 bug。\n\n**SHA-256**\n```\n%s\n```\n' "$ver" "$build" "$FEED" "$ver" "$build" "$ver" "$build" "$(cat SHA256SUMS.txt)")"
+            gh release create "$tag" -R "$GITHUB_REPOSITORY" --title "macOS Beta · Telegram $ver ($build)" --notes "$notes" --prerelease --latest=false "${files[@]}"
+            rm -f "${files[@]}"; made=$((made+1)); echo "::endgroup::"
+          done < <(tac beta.todo)
+          echo "beta: 新建 $made（按版本升序发布）"
+
+      # ───────────────────────── desktop: Telegram Desktop (tdesktop) 全平台，转存官方 GitHub release
+      - name: Mirror · Telegram Desktop (all platforms)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rel="$(gh api repos/telegramdesktop/tdesktop/releases/latest)"
+          ver="$(echo "$rel" | python3 -c 'import json,sys;print(json.load(sys.stdin)["tag_name"].lstrip("v"))')"
+          tag="desktop-${ver}"
+          if gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "skip $tag"; exit 0; fi
+          echo "::group::$tag"
+          mkdir -p dl && cd dl
+          echo "$rel" | python3 -c 'import json,sys;[print(a["browser_download_url"]) for a in json.load(sys.stdin)["assets"]]' > urls.txt
+          while read -r u; do echo "下载 $u"; curl -fL --retry 3 -O "$u"; done < urls.txt
+          sha256sum * > SHA256SUMS.txt
+          notes="$(printf '## Telegram Desktop（tdesktop）\n\n| | |\n|---|---|\n| **客户端** | Telegram Desktop（tdesktop，C++/Qt） |\n| **版本** | %s |\n| **平台** | Windows x64/x86/arm（安装+便携）· macOS(Qt) · Linux |\n| **官方源** | `https://github.com/telegramdesktop/tdesktop/releases/tag/v%s` |\n\n官方原版，未经修改，转存自 tdesktop 官方 GitHub release 的全部平台资产。\n\n**SHA-256**\n```\n%s\n```\n' "$ver" "$ver" "$(cat SHA256SUMS.txt)")"
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" --title "Desktop · Telegram Desktop $ver（Win/mac/Linux）" --notes "$notes" --latest=false ./*
+          cd .. && rm -rf dl; echo "::endgroup::"
+
+      # ───────────────────────── android: 官网直装 APK (org.telegram.messenger)
+      - name: Mirror · Android APK (official website build)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pip3 install --quiet pyaxmlparser
+          echo "下载官网 APK"
+          curl -fL --retry 3 -A 'Mozilla/5.0' "https://telegram.org/dl/android/apk" -o Telegram.apk
+          ver="$(python3 - <<'PY'
+          from pyaxmlparser import APK
+          print((APK('Telegram.apk').version_name or '').strip())
+          PY
+          )"
+          [ -n "$ver" ] || { echo "无法解析 APK versionName，跳过"; exit 0; }
+          tag="android-${ver}"
+          if gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "skip $tag"; exit 0; fi
+          out="Telegram-${ver}.apk"; mv Telegram.apk "$out"
+          sha256sum "$out" > SHA256SUMS.txt
+          notes="$(printf '## Telegram for Android\n\n| | |\n|---|---|\n| **客户端** | Telegram for Android（`org.telegram.messenger`） |\n| **版本** | %s |\n| **平台** | Android（APK） |\n| **官方源** | `https://telegram.org/dl/android/apk`（官网直装版，非 Play） |\n\n官方原版，未经修改，带应用内更新。\n\n**SHA-256**\n```\n%s\n```\n' "$ver" "$(cat SHA256SUMS.txt)")"
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" --title "Android · Telegram $ver（APK）" --notes "$notes" --latest=false "$out" SHA256SUMS.txt
+          rm -f "$out" SHA256SUMS.txt; echo "created $tag"
+
+      # ───────────────────────── 清单刷新（保活）
+      - name: Refresh MIRRORED.md manifest (keep-alive)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # 以官方 feed 的 pubDate 为准：拉两条 mac appcast，统一按真实发布时间全轨混排
+          curl -fsSL --retry 3 "https://osx.telegram.org/updates/versions.xml" -o mac.xml || : > mac.xml
+          curl -fsSL --retry 3 -A 'Mozilla/5.0' "https://mac-updates.telegram.org/beta/versions.xml" -o beta.xml || : > beta.xml
+          gh release list -R "$GITHUB_REPOSITORY" --limit 300 --json tagName,name,publishedAt > rels.json
+          python3 - <<'PY' > MIRRORED.md
+          import re, json, datetime
+          def feed_dates(path, prefix):
+              d = {}
+              try: xml = open(path, encoding='utf-8', errors='replace').read()
+              except FileNotFoundError: return d
+              for it in re.split(r'<item\b', xml)[1:]:
+                  b = re.search(r'sparkle:version="([^"]*)"', it)
+                  v = re.search(r'sparkle:shortVersionString="([^"]*)"', it)
+                  p = re.search(r'<pubDate>([^<]*)</pubDate>', it)
+                  if b and v and p:
+                      try:
+                          dp, tp = p.group(1).strip().split()
+                          y, dd, mm = dp.split('-')          # feed 格式是 YYYY-DD-MM（日月对调）
+                          iso = f"{y}-{mm}-{dd}T{tp}Z"
+                          datetime.datetime.strptime(iso, '%Y-%m-%dT%H:%M:%SZ')
+                      except Exception:
+                          continue
+                      d[f"{prefix}{v.group(1)}.{b.group(1)}"] = iso
+              return d
+          pd = {}
+          pd.update(feed_dates('mac.xml', 'mac-'))
+          pd.update(feed_dates('beta.xml', 'mac-beta-'))
+          rels = json.load(open('rels.json'))
+          trk = lambda t: (lambda p: 'mac-beta' if len(p) > 1 and p[1] == 'beta' else p[0])(t.split('-'))
+          def vkey(t):
+              nums = [int(x) for x in re.sub(r'^(mac-beta|mac|desktop|android)-', '', t).split('.') if x.isdigit()]
+              while len(nums) < 4: nums.append(0)
+              return tuple(nums[:4])            # (major, minor, patch, build) 全降序，正式/beta 不分轨
+          eff = lambda r: pd.get(r['tagName']) or (r.get('publishedAt') or '')
+          # 纯版本号(含 build 第四段)降序，正式版与 beta 按 build 混排
+          rels.sort(key=lambda r: vkey(r['tagName']), reverse=True)
+          now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
+          print("# 已归档版本\n")
+          print(f"> 由 mirror workflow 自动刷新 · {now}。排序：按版本号（major.minor.patch.build）降序，正式版与 beta 按 build 号混排、不分轨；时间列为官方 feed pubDate（真实发布时间，带 `*` 为 feed 窗口外回退镜像时间）。\n")
+          print("| 轨 | 标题 | tag | pubDate(UTC) |")
+          print("|---|---|---|---|")
+          for r in rels:
+              t = r['tagName']; e = eff(r)[:16].replace('T', ' '); mark = '' if t in pd else ' *'
+              print(f"| {trk(t)} | {r['name']} | {t} | {e}{mark} |")
+          PY
+          rm -f mac.xml beta.xml rels.json
+          if ! git diff --quiet -- MIRRORED.md 2>/dev/null; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add MIRRORED.md && git commit -m "chore: refresh mirrored manifest" && git push
+          else
+            echo "MIRRORED.md 无变化"
+          fi
+
+      # ───────────────────────── 按版本号编码 created_at（surge-release 同款机制）
+      # ★GitHub 网站 releases 页用 GraphQL orderBy=CREATED_AT DESC 排序（已实测）。令每个 release 的 tag
+      #   指向「空树孤儿 commit，committer date 按版本号递增」→ created_at 各不相同且=版本序 → 网页主键
+      #   直接排对，不依赖 published_at 次级键、无 draft 闪断。空树 commit 不含 workflow 文件，GITHUB_TOKEN
+      #   可 git push（含 workflow 文件会 403）。commit-tree 对固定(树+msg+author+date)确定性→未变的 tag 不 push。
+      - name: Encode version order into created_at
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --tags --force origin >/dev/null 2>&1 || true
+          EMPTY_TREE=$(git hash-object -w -t tree /dev/null)
+          gh release list -R "$GITHUB_REPOSITORY" --limit 500 --json tagName --jq '.[].tagName' > tags.txt
+          python3 - <<'PYEOF' > plan.tsv
+          import re, datetime
+          tags=[l.strip() for l in open('tags.txt') if l.strip()]
+          def vkey(t):
+              n=[int(x) for x in re.sub(r'^(mac-beta|mac|desktop|android)-','',t).split('.') if x.isdigit()]
+              while len(n)<4: n.append(0)
+              return tuple(n[:4])
+          tags.sort(key=vkey)   # 升序：低版本 rank 小、日期早；高版本日期晚=顶部
+          # ★ 每个版本占唯一的「天」：GitHub release 列表按 created_at 降序，但同一天内
+          #   不按时刻可靠排序（实测同日乱序）。用天步进彻底绕开同日不确定性。
+          #   2000-01-01 起每版本 +1 天；telegram 历史增量慢，数千天也远不触及当前。
+          base=datetime.datetime(2000,1,1,tzinfo=datetime.timezone.utc)
+          for i,t in enumerate(tags):
+              print(f"{t}\t{(base+datetime.timedelta(days=i)).strftime('%Y-%m-%dT%H:%M:%S +0000')}")
+          PYEOF
+          changed=0; refspecs=()
+          while IFS=$'\t' read -r tag date; do
+            [ -n "$tag" ] || continue
+            commit=$(GIT_AUTHOR_NAME=anchor GIT_AUTHOR_EMAIL=anchor@local GIT_AUTHOR_DATE="$date" \
+                     GIT_COMMITTER_NAME=anchor GIT_COMMITTER_EMAIL=anchor@local GIT_COMMITTER_DATE="$date" \
+                     git commit-tree "$EMPTY_TREE" -m "v-order")
+            cur=$(git rev-parse -q --verify "refs/tags/$tag" 2>/dev/null || echo '')
+            if [ "$cur" != "$commit" ]; then
+              git tag -f "$tag" "$commit" >/dev/null 2>&1 && { refspecs+=("+refs/tags/$tag:refs/tags/$tag"); changed=$((changed+1)); }
+            fi
+          done < plan.tsv
+          rm -f tags.txt plan.tsv
+          echo "按版本号编码 created_at：需更新 $changed 个 tag"
+          if [ "$changed" -gt 0 ]; then
+            git push --force origin "${refspecs[@]}" && echo "✅ 已更新 created_at 为版本序" || echo "::warning::git push 失败（镜像已成功）"
+          else
+            echo "全部 tag 的 created_at 已是版本序，无需变更"
+          fi
+          # 自检：网站用的 GraphQL created_at 序 顶部
+          gh api graphql -f query='{ repository(owner:"LOVECHEN", name:"telegram-release"){ releases(first:5, orderBy:{field:CREATED_AT,direction:DESC}){ nodes{ tagName } } } }' --jq '.data.repository.releases.nodes[].tagName' | sed 's/^/  top: /' || true
+
+  # ───────────────────────── 保活：每周一次空提交，防 GitHub 对 60 天无 push 的仓停用 schedule
+  keepalive:
+    if: github.repository == 'LOVECHEN/telegram-release'
+    needs: mirror
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Weekly keep-alive commit
+        run: |
+          set -euo pipefail
+          git pull --rebase --autostash origin "${{ github.ref_name }}" || true
+          now=$(date -u +%s)
+          last=0
+          [ -f .keepalive ] && last=$(date -u -d "$(cat .keepalive)" +%s 2>/dev/null || echo 0)
+          # 仅当 .keepalive 超过 6 天未更新才提交，避免每 6h 刷屏
+          if [ $((now - last)) -lt 518400 ]; then echo "keepalive 未到期，跳过"; exit 0; fi
+          date -u '+%Y-%m-%dT%H:%M:%SZ' > .keepalive
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .keepalive
+          git commit -m "chore: keep-alive"
+          git push
+
+  # ───────────────────────── 清理：删掉除当前 run 外的所有 run，Actions 历史恒为 1 条
+  cleanup-runs:
+    if: always() && github.repository == 'LOVECHEN/telegram-release'
+    needs: [mirror, keepalive]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete all workflow runs except current
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=100" --paginate \
+            --jq '.workflow_runs[].id' | while read -r id; do
+              [ "$id" = "$GITHUB_RUN_ID" ] && continue
+              if gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/runs/$id" >/dev/null 2>&1; then
+                echo "deleted run $id"
+              else
+                echo "skip run $id (运行中/不可删)"
+              fi
+            done
