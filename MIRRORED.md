@@ -1,12 +1,14 @@
 # 已归档版本
 
-> 由 mirror workflow 自动刷新 · 2026-12-04 20:59 UTC。排序：按版本号（major.minor.patch.build）降序，正式版与 beta 按 build 号混排、不分轨；时间列为官方 feed pubDate（真实发布时间，带 `*` 为 feed 窗口外回退镜像时间）。
+> 由 mirror workflow 自动刷新 · 2026-12-05 07:59 UTC。排序：按版本号（major.minor.patch.build）降序，正式版与 beta 按 build 号混排、不分轨；时间列为官方 feed pubDate（真实发布时间，带 `*` 为 feed 窗口外回退镜像时间）。
 
 | 轨 | 标题 | tag | pubDate(UTC) |
 |---|---|---|---|
 | android | Android · Telegram 13.4.4（APK） | android-13.4.4 | 2026-12-04 20:59 * |
 | android | Android · Telegram 13.4.3（APK） | android-13.4.3 | 2026-12-03 13:33 * |
 | android | Android · Telegram 13.4.2（APK） | android-13.4.2 | 2026-12-03 13:33 * |
+| mac-beta | macOS Beta · Telegram 13.4.0 (283682) | mac-beta-13.4.0.283682 | 2026-12-05 06:22 |
+| mac-beta | macOS Beta · Telegram 13.4.0 (283681) | mac-beta-13.4.0.283681 | 2026-12-04 21:18 |
 | mac-beta | macOS Beta · Telegram 13.4.0 (283680) | mac-beta-13.4.0.283680 | 2026-12-04 18:31 |
 | mac | macOS · Telegram 13.4.0 (283679) | mac-13.4.0.283679 | 2026-12-04 18:56 |
 | mac-beta | macOS Beta · Telegram 13.4.0 (283678) | mac-beta-13.4.0.283678 | 2026-12-04 16:28 |
@@ -33,8 +35,8 @@
 | android | Android · Telegram 13.4.0（APK） | android-13.4.0 | 2026-12-03 13:32 * |
 | android | Android · Telegram 13.3.1（APK） | android-13.3.1 | 2026-12-03 13:32 * |
 | mac-beta | macOS Beta · Telegram 13.3.0 (283635) | mac-beta-13.3.0.283635 | 2026-12-02 08:56 |
-| mac-beta | macOS Beta · Telegram 13.3.0 (283634) | mac-beta-13.3.0.283634 | 2026-12-02 02:24 |
-| mac-beta | macOS Beta · Telegram 13.3.0 (283633) | mac-beta-13.3.0.283633 | 2026-12-02 01:03 |
+| mac-beta | macOS Beta · Telegram 13.3.0 (283634) | mac-beta-13.3.0.283634 | 2026-12-03 13:32 * |
+| mac-beta | macOS Beta · Telegram 13.3.0 (283633) | mac-beta-13.3.0.283633 | 2026-12-03 13:31 * |
 | mac-beta | macOS Beta · Telegram 13.3.0 (283628) | mac-beta-13.3.0.283628 | 2026-12-03 13:31 * |
 | mac-beta | macOS Beta · Telegram 13.3.0 (283627) | mac-beta-13.3.0.283627 | 2026-12-03 13:31 * |
 | mac | macOS · Telegram 13.3.0 (283611) | mac-13.3.0.283611 | 2026-11-30 12:00 |
