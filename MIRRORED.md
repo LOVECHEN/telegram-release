@@ -1,9 +1,17 @@
 # 已归档版本
 
-> 由 mirror workflow 自动刷新 · 2026-12-08 18:43 UTC。排序：按版本号（major.minor.patch.build）降序，正式版与 beta 按 build 号混排、不分轨；时间列为官方 feed pubDate（真实发布时间，带 `*` 为 feed 窗口外回退镜像时间）。
+> 由 mirror workflow 自动刷新 · 2026-12-09 11:41 UTC。排序：按版本号（major.minor.patch.build）降序，正式版与 beta 按 build 号混排、不分轨；时间列为官方 feed pubDate（真实发布时间，带 `*` 为 feed 窗口外回退镜像时间）。
 
 | 轨 | 标题 | tag | pubDate(UTC) |
 |---|---|---|---|
+| mac-beta | macOS Beta · Telegram 13.5.0 (283723) | mac-beta-13.5.0.283723 | 2026-12-09 11:32 |
+| mac | macOS · Telegram 13.5.0 (283722) | mac-13.5.0.283722 | 2026-12-09 10:53 |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283720) | mac-beta-13.5.0.283720 | 2026-12-09 08:47 |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283719) | mac-beta-13.5.0.283719 | 2026-12-09 07:49 |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283718) | mac-beta-13.5.0.283718 | 2026-12-09 06:13 |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283715) | mac-beta-13.5.0.283715 | 2026-12-08 23:18 |
+| mac | macOS · Telegram 13.5.0 (283714) | mac-13.5.0.283714 | 2026-12-08 22:06 |
+| mac | macOS · Telegram 13.5.0 (283713) | mac-13.5.0.283713 | 2026-12-08 19:50 |
 | android | Android · Telegram 13.4.6（APK） | android-13.4.6 | 2026-12-08 02:14 * |
 | android | Android · Telegram 13.4.4（APK） | android-13.4.4 | 2026-12-04 20:59 * |
 | android | Android · Telegram 13.4.3（APK） | android-13.4.3 | 2026-12-03 13:33 * |
@@ -18,17 +26,17 @@
 | mac-beta | macOS Beta · Telegram 13.4.0 (283686) | mac-beta-13.4.0.283686 | 2026-12-05 11:00 |
 | mac-beta | macOS Beta · Telegram 13.4.0 (283685) | mac-beta-13.4.0.283685 | 2026-12-05 08:04 |
 | mac-beta | macOS Beta · Telegram 13.4.0 (283682) | mac-beta-13.4.0.283682 | 2026-12-05 06:22 |
-| mac-beta | macOS Beta · Telegram 13.4.0 (283681) | mac-beta-13.4.0.283681 | 2026-12-04 21:18 |
-| mac-beta | macOS Beta · Telegram 13.4.0 (283680) | mac-beta-13.4.0.283680 | 2026-12-04 18:31 |
+| mac-beta | macOS Beta · Telegram 13.4.0 (283681) | mac-beta-13.4.0.283681 | 2026-12-05 07:58 * |
+| mac-beta | macOS Beta · Telegram 13.4.0 (283680) | mac-beta-13.4.0.283680 | 2026-12-04 20:59 * |
 | mac | macOS · Telegram 13.4.0 (283679) | mac-13.4.0.283679 | 2026-12-04 18:56 |
-| mac-beta | macOS Beta · Telegram 13.4.0 (283678) | mac-beta-13.4.0.283678 | 2026-12-04 16:28 |
-| mac-beta | macOS Beta · Telegram 13.4.0 (283677) | mac-beta-13.4.0.283677 | 2026-12-04 15:31 |
-| mac-beta | macOS Beta · Telegram 13.4.0 (283676) | mac-beta-13.4.0.283676 | 2026-12-04 11:49 |
-| mac-beta | macOS Beta · Telegram 13.4.0 (283675) | mac-beta-13.4.0.283675 | 2026-12-04 09:26 |
-| mac-beta | macOS Beta · Telegram 13.4.0 (283674) | mac-beta-13.4.0.283674 | 2026-12-04 08:39 |
-| mac-beta | macOS Beta · Telegram 13.4.0 (283673) | mac-beta-13.4.0.283673 | 2026-12-04 07:18 |
-| mac-beta | macOS Beta · Telegram 13.4.0 (283672) | mac-beta-13.4.0.283672 | 2026-12-04 05:28 |
-| mac-beta | macOS Beta · Telegram 13.4.0 (283671) | mac-beta-13.4.0.283671 | 2026-12-04 02:10 |
+| mac-beta | macOS Beta · Telegram 13.4.0 (283678) | mac-beta-13.4.0.283678 | 2026-12-04 20:58 * |
+| mac-beta | macOS Beta · Telegram 13.4.0 (283677) | mac-beta-13.4.0.283677 | 2026-12-04 20:58 * |
+| mac-beta | macOS Beta · Telegram 13.4.0 (283676) | mac-beta-13.4.0.283676 | 2026-12-04 20:58 * |
+| mac-beta | macOS Beta · Telegram 13.4.0 (283675) | mac-beta-13.4.0.283675 | 2026-12-04 20:58 * |
+| mac-beta | macOS Beta · Telegram 13.4.0 (283674) | mac-beta-13.4.0.283674 | 2026-12-04 20:57 * |
+| mac-beta | macOS Beta · Telegram 13.4.0 (283673) | mac-beta-13.4.0.283673 | 2026-12-04 08:03 * |
+| mac-beta | macOS Beta · Telegram 13.4.0 (283672) | mac-beta-13.4.0.283672 | 2026-12-04 08:03 * |
+| mac-beta | macOS Beta · Telegram 13.4.0 (283671) | mac-beta-13.4.0.283671 | 2026-12-04 08:02 * |
 | mac | macOS · Telegram 13.4.0 (283670) | mac-13.4.0.283670 | 2026-12-04 00:18 |
 | mac-beta | macOS Beta · Telegram 13.4.0 (283669) | mac-beta-13.4.0.283669 | 2026-12-04 08:02 * |
 | mac-beta | macOS Beta · Telegram 13.4.0 (283668) | mac-beta-13.4.0.283668 | 2026-12-04 08:02 * |
@@ -67,30 +75,30 @@
 | mac-beta | macOS Beta · Telegram 13.2.0 (283607) | mac-beta-13.2.0.283607 | 2026-12-03 13:30 * |
 | mac-beta | macOS Beta · Telegram 13.2.0 (283598) | mac-beta-13.2.0.283598 | 2026-12-03 13:30 * |
 | mac-beta | macOS Beta · Telegram 13.2.0 (283597) | mac-beta-13.2.0.283597 | 2026-12-03 13:30 * |
-| mac | macOS · Telegram 13.2.0 (283494) | mac-13.2.0.283494 | 2026-11-12 21:12 |
-| mac | macOS · Telegram 13.2.0 (283467) | mac-13.2.0.283467 | 2026-11-06 19:26 |
-| mac | macOS · Telegram 13.2.0 (283462) | mac-13.2.0.283462 | 2026-11-06 00:51 |
-| mac | macOS · Telegram 13.2.0 (283459) | mac-13.2.0.283459 | 2026-11-05 17:42 |
-| mac | macOS · Telegram 13.2.0 (283458) | mac-13.2.0.283458 | 2026-11-05 15:04 |
+| mac | macOS · Telegram 13.2.0 (283494) | mac-13.2.0.283494 | 2026-12-03 13:29 * |
+| mac | macOS · Telegram 13.2.0 (283467) | mac-13.2.0.283467 | 2026-12-03 13:29 * |
+| mac | macOS · Telegram 13.2.0 (283462) | mac-13.2.0.283462 | 2026-12-03 13:29 * |
+| mac | macOS · Telegram 13.2.0 (283459) | mac-13.2.0.283459 | 2026-12-03 13:29 * |
+| mac | macOS · Telegram 13.2.0 (283458) | mac-13.2.0.283458 | 2026-12-03 13:29 * |
 | android | Android · Telegram 13.2.0（APK） | android-13.2.0 | 2026-12-03 13:29 * |
 | android | Android · Telegram 13.1.1（APK） | android-13.1.1 | 2026-12-03 13:29 * |
-| mac | macOS · Telegram 13.1.0 (283357) | mac-13.1.0.283357 | 2026-10-20 18:11 |
+| mac | macOS · Telegram 13.1.0 (283357) | mac-13.1.0.283357 | 2026-12-03 13:29 * |
 | android | Android · Telegram 13.1.0（APK） | android-13.1.0 | 2026-12-03 13:29 * |
-| mac | macOS · Telegram 13.0 (283305) | mac-13.0.283305 | 2026-10-09 15:54 |
-| mac | macOS · Telegram 13.0 (283301) | mac-13.0.283301 | 2026-10-08 18:23 |
+| mac | macOS · Telegram 13.0 (283305) | mac-13.0.283305 | 2026-12-03 13:29 * |
+| mac | macOS · Telegram 13.0 (283301) | mac-13.0.283301 | 2026-12-03 13:29 * |
 | android | Android · Telegram 13.0.3（APK） | android-13.0.3 | 2026-12-03 13:28 * |
 | android | Android · Telegram 13.0.2（APK） | android-13.0.2 | 2026-12-03 13:28 * |
 | android | Android · Telegram 13.0.1（APK） | android-13.0.1 | 2026-12-03 13:28 * |
 | android | Android · Telegram 13.0.0（APK） | android-13.0.0 | 2026-12-03 13:28 * |
-| mac | macOS · Telegram 12.10 (282985) | mac-12.10.282985 | 2026-08-24 17:36 |
+| mac | macOS · Telegram 12.10 (282985) | mac-12.10.282985 | 2026-12-03 13:28 * |
 | android | Android · Telegram 12.10.6（APK） | android-12.10.6 | 2026-12-03 13:28 * |
 | android | Android · Telegram 12.10.5（APK） | android-12.10.5 | 2026-12-03 13:28 * |
 | android | Android · Telegram 12.10.4（APK） | android-12.10.4 | 2026-12-03 13:28 * |
 | android | Android · Telegram 12.10.3（APK） | android-12.10.3 | 2026-12-03 13:28 * |
 | android | Android · Telegram 12.10.2（APK） | android-12.10.2 | 2026-12-03 13:28 * |
 | android | Android · Telegram 12.10.1（APK） | android-12.10.1 | 2026-12-03 13:28 * |
-| mac | macOS · Telegram 12.9 (282555) | mac-12.9.282555 | 2026-07-14 13:40 |
-| mac | macOS · Telegram 12.8 (282011) | mac-12.8.282011 | 2026-07-07 13:27 |
+| mac | macOS · Telegram 12.9 (282555) | mac-12.9.282555 | 2026-12-03 13:27 * |
+| mac | macOS · Telegram 12.8 (282011) | mac-12.8.282011 | 2026-12-03 13:27 * |
 | mac | macOS · Telegram 12.8 (282010) | mac-12.8.282010 | 2026-12-03 13:27 * |
 | mac | macOS · Telegram 12.8 (282009) | mac-12.8.282009 | 2026-12-03 13:27 * |
 | mac | macOS · Telegram 12.7 (281600) | mac-12.7.281600 | 2026-12-03 13:27 * |
@@ -108,6 +116,7 @@
 | mac | macOS · Telegram 12.6 (279895) | mac-12.6.279895 | 2026-12-03 13:26 * |
 | mac | macOS · Telegram 12.5 (278815) | mac-12.5.278815 | 2026-12-03 13:26 * |
 | mac | macOS · Telegram 12.5 (278814) | mac-12.5.278814 | 2026-12-03 13:26 * |
+| desktop | Desktop · Telegram Desktop 7.5.2（Win/mac/Linux） | desktop-7.5.2 | 2026-12-09 11:40 * |
 | desktop | Desktop · Telegram Desktop 7.5.1（Win/mac/Linux） | desktop-7.5.1 | 2026-12-04 20:59 * |
 | desktop | Desktop · Telegram Desktop 7.5.0（Win/mac/Linux） | desktop-7.5.0 | 2026-12-04 08:04 * |
 | desktop | Desktop · Telegram Desktop 7.4.7（Win/mac/Linux） | desktop-7.4.7 | 2026-12-03 13:26 * |
