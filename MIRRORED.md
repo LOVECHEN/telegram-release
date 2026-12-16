@@ -1,9 +1,16 @@
 # 已归档版本
 
-> 由 mirror workflow 自动刷新 · 2026-12-15 14:09 UTC。排序：按版本号（major.minor.patch.build）降序，正式版与 beta 按 build 号混排、不分轨；时间列为官方 feed pubDate（真实发布时间，带 `*` 为 feed 窗口外回退镜像时间）。
+> 由 mirror workflow 自动刷新 · 2026-12-16 08:43 UTC。排序：按版本号（major.minor.patch.build）降序，正式版与 beta 按 build 号混排、不分轨；时间列为官方 feed pubDate（真实发布时间，带 `*` 为 feed 窗口外回退镜像时间）。
 
 | 轨 | 标题 | tag | pubDate(UTC) |
 |---|---|---|---|
+| mac-beta | macOS Beta · Telegram 13.5.0 (283818) | mac-beta-13.5.0.283818 | 2026-12-16 07:29 |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283817) | mac-beta-13.5.0.283817 | 2026-12-16 02:54 |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283816) | mac-beta-13.5.0.283816 | 2026-12-15 21:25 |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283815) | mac-beta-13.5.0.283815 | 2026-12-15 19:12 |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283814) | mac-beta-13.5.0.283814 | 2026-12-15 15:55 |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283813) | mac-beta-13.5.0.283813 | 2026-12-15 15:12 |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283811) | mac-beta-13.5.0.283811 | 2026-12-15 14:22 |
 | mac-beta | macOS Beta · Telegram 13.5.0 (283810) | mac-beta-13.5.0.283810 | 2026-12-15 13:53 |
 | mac-beta | macOS Beta · Telegram 13.5.0 (283801) | mac-beta-13.5.0.283801 | 2026-12-14 22:26 |
 | mac-beta | macOS Beta · Telegram 13.5.0 (283800) | mac-beta-13.5.0.283800 | 2026-12-14 21:46 |
@@ -12,17 +19,18 @@
 | mac-beta | macOS Beta · Telegram 13.5.0 (283797) | mac-beta-13.5.0.283797 | 2026-12-14 19:05 |
 | mac-beta | macOS Beta · Telegram 13.5.0 (283796) | mac-beta-13.5.0.283796 | 2026-12-14 18:17 |
 | mac-beta | macOS Beta · Telegram 13.5.0 (283790) | mac-beta-13.5.0.283790 | 2026-12-14 15:39 |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283789) | mac-beta-13.5.0.283789 | 2026-12-14 15:18 |
 | mac-beta | macOS Beta · Telegram 13.5.0 (283787) | mac-beta-13.5.0.283787 | 2026-12-14 13:14 |
 | mac-beta | macOS Beta · Telegram 13.5.0 (283782) | mac-beta-13.5.0.283782 | 2026-12-14 09:49 |
 | mac-beta | macOS Beta · Telegram 13.5.0 (283781) | mac-beta-13.5.0.283781 | 2026-12-14 08:50 |
 | mac-beta | macOS Beta · Telegram 13.5.0 (283779) | mac-beta-13.5.0.283779 | 2026-12-14 08:00 |
-| mac-beta | macOS Beta · Telegram 13.5.0 (283778) | mac-beta-13.5.0.283778 | 2026-12-14 07:09 |
-| mac-beta | macOS Beta · Telegram 13.5.0 (283777) | mac-beta-13.5.0.283777 | 2026-12-14 04:11 |
-| mac-beta | macOS Beta · Telegram 13.5.0 (283776) | mac-beta-13.5.0.283776 | 2026-12-13 23:37 |
-| mac-beta | macOS Beta · Telegram 13.5.0 (283774) | mac-beta-13.5.0.283774 | 2026-12-13 20:58 |
-| mac-beta | macOS Beta · Telegram 13.5.0 (283773) | mac-beta-13.5.0.283773 | 2026-12-13 15:35 |
-| mac-beta | macOS Beta · Telegram 13.5.0 (283772) | mac-beta-13.5.0.283772 | 2026-12-13 12:11 |
-| mac-beta | macOS Beta · Telegram 13.5.0 (283771) | mac-beta-13.5.0.283771 | 2026-12-13 06:13 |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283778) | mac-beta-13.5.0.283778 | 2026-12-14 14:25 * |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283777) | mac-beta-13.5.0.283777 | 2026-12-14 14:24 * |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283776) | mac-beta-13.5.0.283776 | 2026-12-14 14:24 * |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283774) | mac-beta-13.5.0.283774 | 2026-12-13 21:53 * |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283773) | mac-beta-13.5.0.283773 | 2026-12-13 21:52 * |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283772) | mac-beta-13.5.0.283772 | 2026-12-13 21:52 * |
+| mac-beta | macOS Beta · Telegram 13.5.0 (283771) | mac-beta-13.5.0.283771 | 2026-12-13 21:52 * |
 | mac-beta | macOS Beta · Telegram 13.5.0 (283769) | mac-beta-13.5.0.283769 | 2026-12-13 04:38 * |
 | mac-beta | macOS Beta · Telegram 13.5.0 (283768) | mac-beta-13.5.0.283768 | 2026-12-13 04:38 * |
 | mac-beta | macOS Beta · Telegram 13.5.0 (283766) | mac-beta-13.5.0.283766 | 2026-12-13 04:38 * |
