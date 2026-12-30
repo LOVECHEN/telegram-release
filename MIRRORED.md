@@ -1,6 +1,6 @@
 # 已归档版本
 
-> 由 mirror workflow 自动刷新 · 2026-12-29 20:05 UTC。排序：按版本号（major.minor.patch.build）降序，正式版与 beta 按 build 号混排、不分轨；时间列为官方 feed pubDate（真实发布时间，带 `*` 为 feed 窗口外回退镜像时间）。
+> 由 mirror workflow 自动刷新 · 2026-12-30 06:45 UTC。排序：按版本号（major.minor.patch.build）降序，正式版与 beta 按 build 号混排、不分轨；时间列为官方 feed pubDate（真实发布时间，带 `*` 为 feed 窗口外回退镜像时间）。
 
 | 轨 | 标题 | tag | pubDate(UTC) |
 |---|---|---|---|
@@ -75,6 +75,7 @@
 | mac-beta | macOS Beta · Telegram 13.5.0 (283715) | mac-beta-13.5.0.283715 | 2026-12-09 11:39 * |
 | mac | macOS · Telegram 13.5.0 (283714) | mac-13.5.0.283714 | 2026-12-08 22:06 |
 | mac | macOS · Telegram 13.5.0 (283713) | mac-13.5.0.283713 | 2026-12-08 19:50 |
+| android | Android · Telegram 13.5.0（APK） | android-13.5.0 | 2026-12-30 06:45 * |
 | android | Android · Telegram 13.4.6（APK） | android-13.4.6 | 2026-12-08 02:14 * |
 | android | Android · Telegram 13.4.4（APK） | android-13.4.4 | 2026-12-04 20:59 * |
 | android | Android · Telegram 13.4.3（APK） | android-13.4.3 | 2026-12-03 13:33 * |
@@ -179,6 +180,7 @@
 | mac | macOS · Telegram 12.6 (279895) | mac-12.6.279895 | 2026-12-03 13:26 * |
 | mac | macOS · Telegram 12.5 (278815) | mac-12.5.278815 | 2026-12-03 13:26 * |
 | mac | macOS · Telegram 12.5 (278814) | mac-12.5.278814 | 2026-12-03 13:26 * |
+| desktop | Desktop · Telegram Desktop 7.6.0（Win/mac/Linux） | desktop-7.6.0 | 2026-12-30 06:45 * |
 | desktop | Desktop · Telegram Desktop 7.5.4（Win/mac/Linux） | desktop-7.5.4 | 2026-12-22 14:17 * |
 | desktop | Desktop · Telegram Desktop 7.5.3（Win/mac/Linux） | desktop-7.5.3 | 2026-12-15 14:09 * |
 | desktop | Desktop · Telegram Desktop 7.5.2（Win/mac/Linux） | desktop-7.5.2 | 2026-12-09 11:40 * |
